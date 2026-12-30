@@ -28,6 +28,12 @@ uv run fixlimit evaluate --model qwen3-0.6b --adapter runs/qwen3-0.6b
 
 The model itself is downloaded from the Hugging Face hub the first time you use it. To see first that the whole code runs on your machine, add `--quick` to the training command. This takes a few minutes and is not a real run.
 
+The generated data are also on the Hugging Face hub, as the dataset [Maximeswd/fix-the-limit](https://huggingface.co/datasets/Maximeswd/fix-the-limit) (3.3 GB). If you prefer to download them, run this instead of `fixlimit worlds`. The files are the same, byte for byte.
+
+```bash
+uv run hf download Maximeswd/fix-the-limit --repo-type dataset --local-dir data/worlds
+```
+
 Without `--adapter`, the last command scores the base model, so you can see the difference for yourself. By default it reports Recall@2, @10, @20 and @100 on LIMIT and on the held-out world, and nDCG@10 on NFCorpus, SciFact, ArguAna, SCIDOCS and FiQA. Other sets can be chosen with `--sets`, for example `--sets limit-small,limit-small-synonyms`.
 
 ## What to expect
