@@ -30,7 +30,7 @@ from typing import TYPE_CHECKING, assert_never
 import numpy as np
 import torch
 
-from notlimit.data import (
+from fixlimit.data import (
     BEIR_SETS,
     BeirSet,
     ListSet,
@@ -40,7 +40,7 @@ from notlimit.data import (
     read_questions,
     read_relevance,
 )
-from notlimit.models import Encoder, Side, encode, get_spec, load_encoder
+from fixlimit.models import Encoder, Side, encode, get_spec, load_encoder
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -247,7 +247,7 @@ def shared_word_flags(small: Path, synonym_version: Path) -> tuple[bool, ...]:
 
 def limit_synonyms() -> dict[str, str]:
     """Our own synonym for 1,067 attributes of LIMIT (not checked by annotators)."""
-    text = resources.files("notlimit").joinpath("assets/limit_synonyms.json").read_text(encoding="utf-8")
+    text = resources.files("fixlimit").joinpath("assets/limit_synonyms.json").read_text(encoding="utf-8")
     found: dict[str, str] = json.loads(text)
     return found
 

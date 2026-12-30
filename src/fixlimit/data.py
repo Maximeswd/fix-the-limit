@@ -137,14 +137,14 @@ def load_beir(folder: Path, split: str = "test") -> BeirSet:
 
 def load_vocabulary() -> tuple[dict[str, list[str]], dict[str, list[str]]]:
     """Asked attributes and background attributes of each generated world (`v1` ... `v52`); none occurs in LIMIT."""
-    packed = resources.files("notlimit").joinpath("assets/vocabulary.json.gz").read_bytes()
+    packed = resources.files("fixlimit").joinpath("assets/vocabulary.json.gz").read_bytes()
     vocabulary = json.loads(gzip.decompress(packed))
     return vocabulary["targets"], vocabulary["background"]
 
 
 def load_control_attributes() -> frozenset[str]:
     """Attributes asked by our length and position control; training leaves them out, as in the paper."""
-    packed = resources.files("notlimit").joinpath("assets/control_attributes.txt.gz").read_bytes()
+    packed = resources.files("fixlimit").joinpath("assets/control_attributes.txt.gz").read_bytes()
     return frozenset(line.strip().lower() for line in gzip.decompress(packed).decode().splitlines() if line.strip())
 
 

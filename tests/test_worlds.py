@@ -20,8 +20,8 @@ from pathlib import Path
 
 import pytest
 
-from notlimit.data import asked_attribute, load_control_attributes, load_vocabulary, read_questions
-from notlimit.worlds import (
+from fixlimit.data import asked_attribute, load_control_attributes, load_vocabulary, read_questions
+from fixlimit.worlds import (
     Layout,
     Verdict,
     check_vocabulary,

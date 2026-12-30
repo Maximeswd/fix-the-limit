@@ -23,7 +23,7 @@ import numpy as np
 import torch
 from torch.nn import functional
 
-from notlimit.models import Encoder, Side
+from fixlimit.models import Encoder, Side
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -52,7 +52,7 @@ class LexicalHead:
 def load_head(device: torch.device) -> LexicalHead:
     from safetensors.torch import load_file  # noqa: PLC0415
 
-    with resources.as_file(resources.files("notlimit").joinpath("assets/lexical_head.safetensors")) as path:
+    with resources.as_file(resources.files("fixlimit").joinpath("assets/lexical_head.safetensors")) as path:
         state = load_file(str(path))
     weights, gain = torch.nn.Linear(HEAD_WIDTH, 1), torch.nn.Linear(HEAD_WIDTH, 1)
     weights.load_state_dict({"weight": state["weights.weight"], "bias": state["weights.bias"]})

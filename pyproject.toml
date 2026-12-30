@@ -1,5 +1,5 @@
 [project]
-name = "notlimit"
+name = "fixlimit"
 version = "0.1.0"
 description = "Finetune a single-vector embedding model that keeps exact matching on LIMIT and semantic search on BEIR"
 readme = "README.md"
@@ -22,7 +22,7 @@ dependencies = [
 ]
 
 [project.scripts]
-notlimit = "notlimit.cli:main"
+fixlimit = "fixlimit.cli:main"
 
 [dependency-groups]
 dev = ["ruff==0.12.2", "mypy>=1.13", "pytest>=8", "hypothesis>=6", "pre-commit>=4"]
@@ -32,7 +32,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/notlimit"]
+packages = ["src/fixlimit"]
 
 [tool.ruff]
 line-length = 120
@@ -66,4 +66,4 @@ follow_imports = "skip"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-markers = ["data: needs the downloaded LIMIT corpus (run `notlimit download` first)"]
+markers = ["data: needs the downloaded LIMIT corpus (run `fixlimit download` first)"]

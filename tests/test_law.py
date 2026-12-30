@@ -11,7 +11,7 @@ Spec:
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from notlimit import law
+from fixlimit import law
 
 
 def test_equation_one_on_limit() -> None:

@@ -170,7 +170,7 @@ def default_dtype(device: torch.device) -> torch.dtype:
 
 def load_encoder(spec: ModelSpec, device: torch.device, dtype: torch.dtype | None = None) -> Encoder:
     """Load a model as the paper uses it; the files come from the Hugging Face hub on first use."""
-    from huggingface_hub import snapshot_download  # noqa: PLC0415  (heavy imports stay out of `notlimit law`)
+    from huggingface_hub import snapshot_download  # noqa: PLC0415  (heavy imports stay out of `fixlimit law`)
     from peft import PeftModel  # noqa: PLC0415
     from transformers import AutoModel, AutoTokenizer  # noqa: PLC0415
 

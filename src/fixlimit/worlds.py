@@ -33,7 +33,7 @@ from enum import Enum
 from importlib import resources
 from typing import TYPE_CHECKING
 
-from notlimit.data import load_vocabulary, read_jsonl
+from fixlimit.data import load_vocabulary, read_jsonl
 
 if TYPE_CHECKING:
     from collections.abc import Iterable
@@ -171,7 +171,7 @@ def build(data: Path, train_worlds: int = 40) -> None:
     """Write the training worlds and the two held-out layouts under data/worlds; existing worlds are kept."""
     names = limit_names(data / "limit")
     if len(names) < DOCUMENTS:
-        message = f"LIMIT gives {len(names)} person names, {DOCUMENTS} are needed: run `notlimit download` first"
+        message = f"LIMIT gives {len(names)} person names, {DOCUMENTS} are needed: run `fixlimit download` first"
         raise ValueError(message)
     jobs = [
         (number, Layout.SEPARATE, data / "worlds" / "train" / f"v{number}") for number in range(1, train_worlds + 1)
@@ -330,7 +330,7 @@ def filter_attributes(candidates: Iterable[str], limit: Path) -> list[Judged]:
 
 def sources() -> dict[str, str]:
     """The origin of each attribute: `r1:`/`r2:` generated lists, `wd:` Wikidata, `wp:`/`wps:`/`wpb:` Wikipedia."""
-    packed = resources.files("notlimit").joinpath("assets/vocabulary.json.gz").read_bytes()
+    packed = resources.files("fixlimit").joinpath("assets/vocabulary.json.gz").read_bytes()
     found: dict[str, str] = json.loads(gzip.decompress(packed))["sources"]
     return found
 

@@ -24,9 +24,9 @@ from typing import TYPE_CHECKING
 import numpy as np
 import torch
 
-from notlimit.data import read_jsonl, read_relevance
-from notlimit.models import Encoder, Side, encode, get_spec, load_encoder
-from notlimit.worlds import parse_attributes, render
+from fixlimit.data import read_jsonl, read_relevance
+from fixlimit.models import Encoder, Side, encode, get_spec, load_encoder
+from fixlimit.worlds import parse_attributes, render
 
 if TYPE_CHECKING:
     from pathlib import Path

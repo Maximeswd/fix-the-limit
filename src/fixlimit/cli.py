@@ -1,11 +1,11 @@
 """Command line: download the data, build the worlds, train an adapter, and evaluate it.
 
-notlimit download                      LIMIT, MS MARCO triplets and the five BEIR collections
-notlimit worlds                        the 40 training worlds and the held-out world
-notlimit train --model qwen3-0.6b --output runs/qwen3-0.6b
-notlimit evaluate --model qwen3-0.6b --adapter runs/qwen3-0.6b
-notlimit controls --model qwen3-0.6b   LIMIT with fewer attributes, smaller corpora, and by position
-notlimit law --attributes 45           what the random-vector reference needs
+fixlimit download                      LIMIT, MS MARCO triplets and the five BEIR collections
+fixlimit worlds                        the 40 training worlds and the held-out world
+fixlimit train --model qwen3-0.6b --output runs/qwen3-0.6b
+fixlimit evaluate --model qwen3-0.6b --adapter runs/qwen3-0.6b
+fixlimit controls --model qwen3-0.6b   LIMIT with fewer attributes, smaller corpora, and by position
+fixlimit law --attributes 45           what the random-vector reference needs
 """
 
 from __future__ import annotations
@@ -14,9 +14,9 @@ import argparse
 from dataclasses import replace
 from pathlib import Path
 
-from notlimit import law
-from notlimit.data import BEIR_SETS, LIMIT_SETS
-from notlimit.models import MODELS
+from fixlimit import law
+from fixlimit.data import BEIR_SETS, LIMIT_SETS
+from fixlimit.models import MODELS
 
 EVALUATION_SETS = ("limit", "heldout", *BEIR_SETS)
 DOWNLOADS = (*LIMIT_SETS, "msmarco", *BEIR_SETS)
@@ -29,7 +29,7 @@ def names(text: str) -> tuple[str, ...]:
 
 def parser() -> argparse.ArgumentParser:
     top = argparse.ArgumentParser(
-        prog="notlimit", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+        prog="fixlimit", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
     commands = top.add_subparsers(dest="command", required=True)
     models = [spec.name for spec in MODELS]
@@ -98,13 +98,13 @@ def run_law(args: argparse.Namespace) -> None:
 
 
 def run_download(args: argparse.Namespace) -> None:
-    from notlimit.data import download  # noqa: PLC0415  (torch and the hub are loaded only where needed)
+    from fixlimit.data import download  # noqa: PLC0415  (torch and the hub are loaded only where needed)
 
     download(args.data, args.sets)
 
 
 def run_vocabulary(args: argparse.Namespace) -> None:
-    from notlimit.worlds import Verdict, check_vocabulary, filter_attributes  # noqa: PLC0415
+    from fixlimit.worlds import Verdict, check_vocabulary, filter_attributes  # noqa: PLC0415
 
     if args.filter is None:
         print("attributes of the generated worlds against LIMIT:", check_vocabulary(args.data / "limit"))
@@ -115,13 +115,13 @@ def run_vocabulary(args: argparse.Namespace) -> None:
 
 
 def run_worlds(args: argparse.Namespace) -> None:
-    from notlimit.worlds import build  # noqa: PLC0415
+    from fixlimit.worlds import build  # noqa: PLC0415
 
     build(args.data, args.train_worlds)
 
 
 def run_train(args: argparse.Namespace) -> None:
-    from notlimit.train import TrainConfig, train  # noqa: PLC0415
+    from fixlimit.train import TrainConfig, train  # noqa: PLC0415
 
     config = TrainConfig(
         args.model, args.data, args.output, steps=args.steps, tokens_per_chunk=args.tokens_per_chunk, device=args.device
@@ -143,7 +143,7 @@ def run_train(args: argparse.Namespace) -> None:
 
 
 def run_evaluate(args: argparse.Namespace) -> None:
-    from notlimit.evaluate import evaluate, save_scores  # noqa: PLC0415
+    from fixlimit.evaluate import evaluate, save_scores  # noqa: PLC0415
 
     scores = evaluate(args.model, args.data, args.sets, args.adapter, args.device)
     if args.output is not None:
@@ -151,7 +151,7 @@ def run_evaluate(args: argparse.Namespace) -> None:
 
 
 def run_controls(args: argparse.Namespace) -> None:
-    from notlimit.controls import controls  # noqa: PLC0415
+    from fixlimit.controls import controls  # noqa: PLC0415
 
     controls(args.model, args.data, args.adapter, args.output, args.device)
 

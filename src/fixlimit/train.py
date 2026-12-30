@@ -27,7 +27,7 @@ import numpy as np
 import torch
 from torch.nn import functional
 
-from notlimit.data import (
+from fixlimit.data import (
     asked_attribute,
     load_control_attributes,
     read_attribute_lists,
@@ -35,10 +35,10 @@ from notlimit.data import (
     read_questions,
     read_relevance,
 )
-from notlimit.evaluate import DevSet, dev_score, load_dev_sets, semantic_change
-from notlimit.models import Encoder, Side, count_tokens, get_spec, load_encoder, pool, tokenize
-from notlimit.teacher import WORD, WORD_MODEL, QueryUnits, load_head, query_units, teacher_scores
-from notlimit.worlds import held_out_targets, render
+from fixlimit.evaluate import DevSet, dev_score, load_dev_sets, semantic_change
+from fixlimit.models import Encoder, Side, count_tokens, get_spec, load_encoder, pool, tokenize
+from fixlimit.teacher import WORD, WORD_MODEL, QueryUnits, load_head, query_units, teacher_scores
+from fixlimit.worlds import held_out_targets, render
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -265,7 +265,7 @@ def build_list_queries(
             sample = np.sort(chosen)
         pools.append(WorldPool(world.names, world.attributes, tuple(int(index) for index in sample)))
     if not all(by_load.values()):
-        message = "a load has no list query: generate the worlds with `notlimit worlds` first"
+        message = "a load has no list query: generate the worlds with `fixlimit worlds` first"
         raise ValueError(message)
     return by_load, tuple(pools)
 

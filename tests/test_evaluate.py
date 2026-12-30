@@ -23,12 +23,12 @@ import torch
 from hypothesis import given
 from hypothesis import strategies as st
 
-from notlimit.cli import EVALUATION_SETS
-from notlimit.controls import load_limit, position_group, shortened_answers
-from notlimit.data import BEIR_SETS
-from notlimit.evaluate import LIST_SETS, limit_synonyms, listed_attributes, ranks, recall_at, shares_word
-from notlimit.teacher import QueryUnits, document_units, share, teacher_scores, unit_weights
-from notlimit.worlds import parse_attributes, render
+from fixlimit.cli import EVALUATION_SETS
+from fixlimit.controls import load_limit, position_group, shortened_answers
+from fixlimit.data import BEIR_SETS
+from fixlimit.evaluate import LIST_SETS, limit_synonyms, listed_attributes, ranks, recall_at, shares_word
+from fixlimit.teacher import QueryUnits, document_units, share, teacher_scores, unit_weights
+from fixlimit.worlds import parse_attributes, render
 
 DATA = Path("data")
 ATTRIBUTES = tuple(f"Item {index}" for index in range(45))
